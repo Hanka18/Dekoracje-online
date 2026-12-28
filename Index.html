@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Dekoracji</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7f2;color:#39302a;font-family:Arial,sans-serif}
+header{text-align:center;padding:45px 15px;background:#eee4d8}
+h1{font:normal 40px Georgia,serif}
+main{max-width:1100px;margin:35px auto;padding:15px}
+h2{font:normal 26px Georgia,serif}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.product{background:white;border:1px solid #e8ded3;border-radius:12px;padding:12px;text-align:center}
+.product img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+button{background:#9c7951;color:white;border:0;padding:13px;border-radius:8px;width:100%;cursor:pointer}
+.preview,form{background:white;border:1px solid #e8ded3;border-radius:12px;padding:20px;margin-top:25px}
+input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:7px}
+@media(min-width:750px){.products{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<p>DEKORACJE NA WYJĄTKOWE CHWILE</p>
+<h1>Stwórz swoją dekorację</h1>
+<p>Wybierz styl i opowiedz nam o swojej uroczystości.</p>
+</header>
+<main>
+<h2>Nasze inspiracje</h2>
+<div class="products" id="products"></div>
+<div class="preview">
+<h2>Twoja wybrana dekoracja</h2>
+<p id="choice">Wybierz jedną z propozycji.</p>
+</div>
+<form id="contact">
+<h2>Wyślij zapytanie</h2>
+<input placeholder="Imię i nazwisko" required>
+<input type="email" placeholder="Adres e-mail" required>
+<input type="date">
+<input placeholder="Miejscowość">
+<textarea placeholder="Opisz swoją uroczystość"></textarea>
+<button type="submit">Wyślij zapytanie</button>
+<p id="message"></p>
+</form>
+</main>
+<script>
+const decorations=[
+"Elegancka ścianka",
+"Dekoracja balonowa",
+"Kompozycja kwiatowa",
+"Złote dodatki",
+"Romantyczny łuk",
+"Nowoczesna aranżacja"
+];
+const area=document.getElementById("products");
+decorations.forEach(name=>{
+ const card=document.createElement("div");
+ card.className="product";
+ card.innerHTML="<h3>"+name+"</h3><button>Wybierz</button>";
+ card.querySelector("button").onclick=()=>{
+ document.getElementById("choice").textContent=name;
+ };
+ area.appendChild(card);
+});
+document.getElementById("contact").onsubmit=e=>{
+ e.preventDefault();
+ document.getElementById("message").textContent=
+ "Dziękujemy! Formularz wymaga jeszcze podłączenia do systemu obsługi zapytań.";
+};
+</script>
+</body>
+</html>
